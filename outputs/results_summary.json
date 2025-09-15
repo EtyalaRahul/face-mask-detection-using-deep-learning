@@ -1,0 +1,62 @@
+{
+  "ANN": {
+    "SGD": {
+      "best_val_acc": 0.8392857142857143,
+      "best_epoch": 10,
+      "test_acc": 0.6428571513720921,
+      "history_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\histories\\ANN_SGD_history.json",
+      "model_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\models\\best_ANN_SGD.pt"
+    },
+    "Adam": {
+      "best_val_acc": 0.8571428656578064,
+      "best_epoch": 8,
+      "test_acc": 0.5892857142857143,
+      "history_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\histories\\ANN_Adam_history.json",
+      "model_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\models\\best_ANN_Adam.pt"
+    },
+    "RMSprop": {
+      "best_val_acc": 0.8571428486279079,
+      "best_epoch": 6,
+      "test_acc": 0.5714285629136222,
+      "history_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\histories\\ANN_RMSprop_history.json",
+      "model_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\models\\best_ANN_RMSprop.pt"
+    },
+    "Adagrad": {
+      "best_val_acc": 0.8571428571428571,
+      "best_epoch": 5,
+      "test_acc": 0.6785714285714286,
+      "history_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\histories\\ANN_Adagrad_history.json",
+      "model_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\models\\best_ANN_Adagrad.pt"
+    }
+  },
+  "CNN": {
+    "SGD": {
+      "best_val_acc": 0.8749999914850507,
+      "best_epoch": 7,
+      "test_acc": 0.75,
+      "history_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\histories\\CNN_SGD_history.json",
+      "model_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\models\\best_CNN_SGD.pt"
+    },
+    "Adam": {
+      "best_val_acc": 0.8928571343421936,
+      "best_epoch": 5,
+      "test_acc": 0.8571428571428571,
+      "history_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\histories\\CNN_Adam_history.json",
+      "model_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\models\\best_CNN_Adam.pt"
+    },
+    "RMSprop": {
+      "best_val_acc": 0.8750000085149493,
+      "best_epoch": 9,
+      "test_acc": 0.8214285799435207,
+      "history_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\histories\\CNN_RMSprop_history.json",
+      "model_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\models\\best_CNN_RMSprop.pt"
+    },
+    "Adagrad": {
+      "best_val_acc": 0.8928571428571429,
+      "best_epoch": 10,
+      "test_acc": 0.8214285629136222,
+      "history_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\histories\\CNN_Adagrad_history.json",
+      "model_path": "C:\\Users\\rahul\\Music\\dlproject\\outputs\\models\\best_CNN_Adagrad.pt"
+    }
+  }
+}
