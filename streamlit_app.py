@@ -1,5 +1,6 @@
 # streamlit_app.py
 import os
+
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 
@@ -119,26 +120,18 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# =======================
-# HEADER
-# =======================
 st.markdown('<h1 class="main-header">📊 ANN vs CNN — Optimizer Comparison</h1>', unsafe_allow_html=True)
 st.markdown("Compare ANN vs CNN across optimizers and upload an image to predict.")
 
-# =======================
-# CHECK RESULTS
-# =======================
 if not os.path.exists(RESULTS_JSON):
-    st.markdown('<div class="warning-box">No results found. Run training first: python train_all_optimizers.py</div>', unsafe_allow_html=True)
+    st.markdown('<div class="warning-box">No results found. Run training first: python train_all_optimizers.py</div>',
+                unsafe_allow_html=True)
     st.stop()
 
 # Load results
 with open(RESULTS_JSON, "r") as f:
     results = json.load(f)
 
-# =======================
-# SUMMARY TABLE
-# =======================
 rows = []
 for arch, optdict in results.items():
     for opt, info in optdict.items():
@@ -156,17 +149,15 @@ styled_df = df.style \
     .background_gradient(subset=["Best Val Acc", "Test Acc"], cmap="Blues") \
     .set_properties(**{'text-align': 'center'}) \
     .set_table_styles([
-        {'selector': 'th', 'props': [('background-color', '#1f77b4'), ('color', 'white'),
-                                     ('font-weight', 'bold'), ('text-align', 'center')]},
-        {'selector': 'tr:nth-of-type(even)', 'props': [('background-color', '#f5f5f5')]},
-        {'selector': 'tr:hover', 'props': [('background-color', '#e6f7ff')]}
-    ])
+    {'selector': 'th', 'props': [('background-color', '#1f77b4'), ('color', 'white'),
+                                 ('font-weight', 'bold'), ('text-align', 'center')]},
+    {'selector': 'tr:nth-of-type(even)', 'props': [('background-color', '#f5f5f5')]},
+    {'selector': 'tr:hover', 'props': [('background-color', '#e6f7ff')]}
+])
 st.dataframe(styled_df, use_container_width=True)
 
-# =======================
-# VALIDATION CURVES
-# =======================
-st.markdown('<h2 class="sub-header">📈 Validation Accuracy Curves (ANN vs CNN) per Optimizer</h2>', unsafe_allow_html=True)
+st.markdown('<h2 class="sub-header">📈 Validation Accuracy Curves (ANN vs CNN) per Optimizer</h2>',
+            unsafe_allow_html=True)
 
 for opt in OPTIMIZERS.keys():
     plt.figure(figsize=(8, 4))
@@ -189,11 +180,11 @@ for opt in OPTIMIZERS.keys():
         st.pyplot(plt.gcf())
     plt.clf()
 
-# =======================
-# MODEL DETAILS
-# =======================
+
 st.markdown('<h2 class="sub-header">🔍 Model Details & Prediction</h2>', unsafe_allow_html=True)
-st.markdown('<div class="info-box">Select a model architecture and optimizer to view details and make predictions</div>', unsafe_allow_html=True)
+st.markdown(
+    '<div class="info-box">Select a model architecture and optimizer to view details and make predictions</div>',
+    unsafe_allow_html=True)
 
 col1, col2 = st.columns(2)
 archs = list(results.keys())
@@ -203,8 +194,12 @@ selected_opt = col2.selectbox("Optimizer", list(OPTIMIZERS.keys()), key="opt_sel
 info = results.get(selected_arch, {}).get(selected_opt, {})
 if info:
     c1, c2, c3 = st.columns(3)
-    c1.markdown(f'<div class="metric-card"><div class="metric-label">Best Validation Accuracy</div><div class="metric-value">{info.get("best_val_acc", 0) * 100:.2f}%</div></div>', unsafe_allow_html=True)
-    c2.markdown(f'<div class="metric-card"><div class="metric-label">Test Accuracy</div><div class="metric-value">{info.get("test_acc", 0) * 100:.2f}%</div></div>', unsafe_allow_html=True)
+    c1.markdown(
+        f'<div class="metric-card"><div class="metric-label">Best Validation Accuracy</div><div class="metric-value">{info.get("best_val_acc", 0) * 100:.2f}%</div></div>',
+        unsafe_allow_html=True)
+    c2.markdown(
+        f'<div class="metric-card"><div class="metric-label">Test Accuracy</div><div class="metric-value">{info.get("test_acc", 0) * 100:.2f}%</div></div>',
+        unsafe_allow_html=True)
     # c3.markdown(f'<div class="metric-card"><div class="metric-label">Parameters</div><div class="metric-value">{info.get("param_count", "N/A")}</div></div>', unsafe_allow_html=True)
 
 # Training history
@@ -216,18 +211,20 @@ if hist_path and os.path.exists(hist_path):
     fig, ax = plt.subplots(1, 2, figsize=(12, 4))
     ax[0].plot(hist.get("train_loss", []), label="Train Loss", color='#1f77b4', linewidth=2)
     ax[0].plot(hist.get("val_loss", []), label="Validation Loss", color='#ff7f0e', linewidth=2)
-    ax[0].set_title("Loss Curve"); ax[0].legend(); ax[0].grid(True, alpha=0.3)
+    ax[0].set_title("Loss Curve");
+    ax[0].legend();
+    ax[0].grid(True, alpha=0.3)
     ax[1].plot(hist.get("train_acc", []), label="Train Accuracy", color='#1f77b4', linewidth=2)
     ax[1].plot(hist.get("val_acc", []), label="Validation Accuracy", color='#ff7f0e', linewidth=2)
-    ax[1].set_title("Accuracy Curve"); ax[1].legend(); ax[1].grid(True, alpha=0.3)
+    ax[1].set_title("Accuracy Curve");
+    ax[1].legend();
+    ax[1].grid(True, alpha=0.3)
     plt.tight_layout()
     st.pyplot(fig)
 else:
     st.markdown('<div class="info-box">No training history available for this selection</div>', unsafe_allow_html=True)
 
-# =======================
-# IMAGE PREDICTION
-# =======================
+
 st.markdown("---")
 st.markdown('<h2 class="sub-header">🖼️ Image Prediction</h2>', unsafe_allow_html=True)
 st.markdown('<div class="upload-box">Upload an image to predict using the selected model</div>', unsafe_allow_html=True)
@@ -253,7 +250,10 @@ if uploaded:
                 st.progress(float(row["Probability"]), text=f"{row['Class']}: {row['Probability']:.2%}")
             fig2, ax2 = plt.subplots(figsize=(8, 4))
             bars = ax2.barh(classes, probs, color=plt.cm.Blues(range(len(probs))[::-1]))
-            ax2.set_xlim(0, 1); ax2.set_xlabel("Probability"); ax2.set_title("Class Probability Distribution"); ax2.invert_yaxis()
+            ax2.set_xlim(0, 1);
+            ax2.set_xlabel("Probability");
+            ax2.set_title("Class Probability Distribution");
+            ax2.invert_yaxis()
             plt.tight_layout()
             st.pyplot(fig2)
         except Exception as e:

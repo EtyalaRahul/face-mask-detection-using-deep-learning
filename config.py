@@ -11,10 +11,8 @@ RESULTS_JSON = os.path.join(OUTPUT_DIR, "results_summary.json")
 
 IMG_SIZE = 64
 BATCH_SIZE = 32
-NUM_WORKERS = 0
 NUM_EPOCHS = 12
 
-# device determined at runtime in scripts; keep a default fallback
 DEVICE = "cuda" if __import__("torch").cuda.is_available() else "cpu"
 
 OPTIMIZERS = {

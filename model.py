@@ -4,9 +4,6 @@ import torch.nn as nn
 from config import IMG_SIZE
 
 class SimpleANN(nn.Module):
-    """
-    ANN / MLP: flatten the image and run through dense layers
-    """
     def __init__(self, num_classes=3, input_size=None):
         super().__init__()
         if input_size is None:
@@ -36,9 +33,7 @@ class SimpleANN(nn.Module):
 
 
 class SimpleCNN(nn.Module):
-    """
-    Small CNN for image classification
-    """
+
     def __init__(self, num_classes=3):
         super().__init__()
         self.features = nn.Sequential(

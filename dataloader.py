@@ -4,7 +4,7 @@ import json
 import torch
 from torchvision import transforms, datasets
 from torch.utils.data import DataLoader, random_split
-from config import DATA_DIR, IMG_SIZE, BATCH_SIZE, NUM_WORKERS, MODELS_DIR
+from config import DATA_DIR, IMG_SIZE, BATCH_SIZE, MODELS_DIR
 
 def get_transforms(img_size=IMG_SIZE):
     train_tf = transforms.Compose([
@@ -47,9 +47,9 @@ def create_dataloaders(data_dir=DATA_DIR, batch_size=BATCH_SIZE, val_pct=0.15, t
     val_ds.dataset.transform = val_tf
     test_ds.dataset.transform = val_tf
 
-    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, num_workers=NUM_WORKERS)
-    val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False, num_workers=NUM_WORKERS)
-    test_loader = DataLoader(test_ds, batch_size=batch_size, shuffle=False, num_workers=NUM_WORKERS)
+    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
+    val_loader = DataLoader(val_ds, batch_size=batch_size)
+    test_loader = DataLoader(test_ds, batch_size=batch_size, shuffle=False)
 
     os.makedirs(MODELS_DIR, exist_ok=True)
     mapping_path = os.path.join(MODELS_DIR, "class_to_idx.json")
